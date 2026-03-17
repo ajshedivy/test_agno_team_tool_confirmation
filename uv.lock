@@ -597,7 +597,7 @@ wheels = [
 ]
 
 [[package]]
-name = "test-issue-4"
+name = "test-agno-team-tool-confirmation"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

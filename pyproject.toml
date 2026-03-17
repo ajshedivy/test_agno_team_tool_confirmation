@@ -1,7 +1,7 @@
 [project]
-name = "test-issue-4"
+name = "test-agno-team-tool-confirmation"
 version = "0.1.0"
-description = "Add your description here"
+description = "Minimal repro for AgentOS team tool confirmation routing bug"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [

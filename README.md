@@ -1,6 +1,6 @@
 # Test: Tool Confirmation Routing Bug (Issue #4)
 
-Minimal reproduction for [ibmi-agi/ixora#4](https://github.com/ibmi-agi/ixora/issues/4) — when a team member pauses for tool confirmation, os.agno.com routes the continuation request to `/agents/` instead of `/teams/`, resulting in a 404.
+Minimal reproduction for AgentOS Bug — when a team member pauses for tool confirmation, os.agno.com routes the continuation request to `/agents/` instead of `/teams/`, resulting in a 404.
 
 ## The Bug
 
@@ -14,7 +14,7 @@ When any team member uses a tool with `requires_confirmation_tools`, the run pau
 ## Setup
 
 ```bash
-cd test/test_issue_4
+cd test_agno_team_tool_confirmation/
 uv sync
 ```
 
@@ -36,7 +36,7 @@ Start the server:
 uv run main.py
 ```
 
-Then open [os.agno.com](https://os.agno.com), connect to `localhost:8001`, and send a message that triggers a confirmation tool (e.g. "Write hello world to test.txt"). When the run pauses for confirmation, the UI will route to `/agents/` and return a 404.
+Then open [os.agno.com](https://os.agno.com), connect to `localhost:7777`, and send a message that triggers a confirmation tool (e.g. "Write hello world to test.txt"). When the run pauses for confirmation, the UI will route to `/agents/` and return a 404.
 
 ### Option 2: Programmatic HITL test (bypasses the bug)
 
@@ -55,7 +55,7 @@ This runs three scenarios:
 
 | File | Purpose |
 |------|---------|
-| `main.py` | AgentOS app entry point — registers the team and agents, serves on port 8001 |
+| `main.py` | AgentOS app entry point — registers the team and agents, serves on port 7777 |
 | `team.py` | Defines `confirm_team` (coordinate mode) with two members: `file-writer` and `calculator` |
 | `tools.py` | Mock toolkits — each has one tool requiring confirmation and one that doesn't |
 | `test_hitl.py` | Programmatic test that exercises the confirm/reject HITL flow without AgentOS |
